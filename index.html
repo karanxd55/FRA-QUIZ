@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Reporting & Analysis — Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #131929;
+    --card: #1a2236;
+    --border: #2a3a5c;
+    --gold: #f0c060;
+    --gold2: #e8a83a;
+    --blue: #4f9cf9;
+    --green: #34d399;
+    --red: #f87171;
+    --text: #e8edf8;
+    --muted: #7a8fb0;
+    --radius: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(79,156,249,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(240,192,96,0.07) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; position: relative; z-index: 1; }
+  .screen.active { display: flex; flex-direction: column; min-height: 100vh; }
+
+  /* ===== HOME ===== */
+  #home {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    gap: 32px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(240,192,96,0.12);
+    border: 1px solid rgba(240,192,96,0.35);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .home-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 32px;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-box .label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    max-width: 800px;
+    width: 100%;
+  }
+
+  .module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: left;
+    transition: border-color .2s, transform .2s;
+    cursor: default;
+  }
+  .module-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .module-card .m-num {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .module-card .m-title { font-weight: 600; font-size: 14px; color: var(--text); }
+  .module-card .m-count { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* Difficulty selector */
+  .diff-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .diff-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    color: var(--muted);
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .diff-btn:hover, .diff-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(240,192,96,0.08);
+  }
+
+  .start-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+    color: #0b0f1a;
+    border: none;
+    padding: 16px 56px;
+    border-radius: 100px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 8px 32px rgba(240,192,96,0.3);
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: .5px;
+  }
+  .start-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(240,192,96,0.45); }
+  .start-btn:active { transform: translateY(0); }
+
+  /* ===== QUIZ ===== */
+  #quiz { padding: 0; }
+
+  .quiz-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(11,15,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .q-info { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .q-info span { color: var(--text); font-weight: 600; }
+
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--blue));
+    border-radius: 100px;
+    transition: width .4s cubic-bezier(.4,0,.2,1);
+  }
+
+  .timer-badge {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    min-width: 64px;
+    text-align: center;
+    transition: border-color .3s, color .3s;
+  }
+  .timer-badge.warn { border-color: var(--red); color: var(--red); }
+
+  .quiz-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 28px;
+  }
+
+  .module-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(240,192,96,0.1);
+    border: 1px solid rgba(240,192,96,0.25);
+    padding: 4px 14px;
+    border-radius: 100px;
+  }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 36px;
+    max-width: 760px;
+    width: 100%;
+    animation: fadeUp .35s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-num {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .q-text {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 760px;
+    width: 100%;
+  }
+
+  .option-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 22px;
+    font-size: 15px;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: all .18s;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    line-height: 1.5;
+  }
+  .option-letter {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+    transition: all .18s;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: rgba(79,156,249,0.07);
+    transform: translateX(4px);
+  }
+  .option-btn:hover:not(:disabled) .option-letter { background: var(--blue); border-color: var(--blue); color: #0b0f1a; }
+  .option-btn.correct { border-color: var(--green); background: rgba(52,211,153,0.08); }
+  .option-btn.correct .option-letter { background: var(--green); border-color: var(--green); color: #0b0f1a; }
+  .option-btn.wrong { border-color: var(--red); background: rgba(248,113,113,0.08); }
+  .option-btn.wrong .option-letter { background: var(--red); border-color: var(--red); color: #0b0f1a; }
+  .option-btn:disabled { cursor: default; opacity: .9; }
+
+  .explanation-box {
+    background: rgba(79,156,249,0.06);
+    border: 1px solid rgba(79,156,249,0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 760px;
+    width: 100%;
+    animation: fadeUp .25s ease;
+  }
+  .explanation-box strong { color: var(--blue); }
+
+  .next-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+    color: #0b0f1a;
+    border: none;
+    padding: 14px 44px;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 20px rgba(240,192,96,0.25);
+  }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(240,192,96,0.4); }
+
+  /* ===== RESULT ===== */
+  #result {
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    gap: 36px;
+    text-align: center;
+  }
+
+  .score-ring {
+    position: relative;
+    width: 180px; height: 180px;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring .ring-bg { fill: none; stroke: var(--border); stroke-width: 12; }
+  .score-ring .ring-fill { fill: none; stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1); }
+  .score-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .score-pct {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    line-height: 1;
+  }
+  .score-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .grade-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 480px;
+    width: 100%;
+  }
+  .res-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 12px;
+  }
+  .res-box .r-num { font-family: 'Playfair Display', serif; font-size: 28px; }
+  .res-box .r-label { font-size: 11px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .module-breakdown {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    max-width: 520px;
+    width: 100%;
+    text-align: left;
+  }
+  .mb-title { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+  .mb-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .mb-name { font-size: 14px; flex: 1; color: var(--text); }
+  .mb-bar { height: 6px; background: var(--border); border-radius: 100px; width: 120px; overflow: hidden; }
+  .mb-bar-fill { height: 100%; border-radius: 100px; background: var(--gold); }
+  .mb-score { font-size: 13px; color: var(--muted); min-width: 40px; text-align: right; }
+
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+  .outline-btn {
+    background: transparent;
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 13px 36px;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color .2s, color .2s;
+  }
+  .outline-btn:hover { border-color: var(--gold); color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- HOME SCREEN -->
+<div id="home" class="screen active">
+  <div class="badge">BBA · Prog Core 4</div>
+  <div>
+    <h1>Financial Reporting<br>&amp; Analysis</h1>
+    <p class="home-sub">Teen modules, 70 questions — aapki financial knowledge ka asli test karein!</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="num">70</div><div class="label">Questions</div></div>
+    <div class="stat-box"><div class="num">3</div><div class="label">Modules</div></div>
+    <div class="stat-box"><div class="num">30s</div><div class="label">Per Q</div></div>
+  </div>
+
+  <div class="module-grid">
+    <div class="module-card">
+      <div class="m-num">Module 1</div>
+      <div class="m-title">Financial Statements</div>
+      <div class="m-count">30 Questions · Balance Sheet, Income Statement</div>
+    </div>
+    <div class="module-card">
+      <div class="m-num">Module 2</div>
+      <div class="m-title">Statement Analysis</div>
+      <div class="m-count">25 Questions · Ratios, DuPont, Cash Flow</div>
+    </div>
+    <div class="module-card">
+      <div class="m-num">Module 3</div>
+      <div class="m-title">Reporting & Ethics</div>
+      <div class="m-count">15 Questions · Window Dressing, Ethics</div>
+    </div>
+  </div>
+
+  <div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;font-weight:600;">Difficulty</p>
+    <div class="diff-row">
+      <button class="diff-btn active" onclick="setDiff(this,'all')">All Mixed</button>
+      <button class="diff-btn" onclick="setDiff(this,'easy')">Easy Only</button>
+      <button class="diff-btn" onclick="setDiff(this,'medium')">Medium</button>
+      <button class="diff-btn" onclick="setDiff(this,'hard')">Hard</button>
+    </div>
+  </div>
+
+  <button class="start-btn" onclick="startQuiz()">Start Quiz →</button>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz" class="screen">
+  <div class="quiz-header">
+    <div class="q-info">Q <span id="qCurrent">1</span> / <span id="qTotal">70</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="timer-badge" id="timerBadge">0:30</div>
+  </div>
+  <div class="quiz-body">
+    <div class="module-tag" id="moduleTag">Module 1</div>
+    <div class="question-card">
+      <div class="q-num" id="qNum">Question 1</div>
+      <div class="q-text" id="qText">...</div>
+    </div>
+    <div class="options-grid" id="optionsGrid"></div>
+    <div class="explanation-box" id="explanationBox" style="display:none"></div>
+    <button class="next-btn" id="nextBtn" style="display:none" onclick="nextQuestion()">Next Question →</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result" class="screen">
+  <div class="badge">Quiz Complete!</div>
+  <h1 style="font-size:clamp(28px,4vw,48px)">Your Result</h1>
+
+  <div class="score-ring">
+    <svg viewBox="0 0 180 180" width="180" height="180">
+      <circle class="ring-bg" cx="90" cy="90" r="78"/>
+      <circle class="ring-fill" id="ringFill" cx="90" cy="90" r="78"
+        stroke-dasharray="490" stroke-dashoffset="490" stroke="var(--gold)"/>
+    </svg>
+    <div class="score-center">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-label">Score</div>
+    </div>
+  </div>
+
+  <div class="grade-text" id="gradeText">—</div>
+
+  <div class="result-grid">
+    <div class="res-box">
+      <div class="r-num" style="color:var(--green)" id="rCorrect">0</div>
+      <div class="r-label">Correct</div>
+    </div>
+    <div class="res-box">
+      <div class="r-num" style="color:var(--red)" id="rWrong">0</div>
+      <div class="r-label">Wrong</div>
+    </div>
+    <div class="res-box">
+      <div class="r-num" style="color:var(--muted)" id="rSkipped">0</div>
+      <div class="r-label">Skipped</div>
+    </div>
+  </div>
+
+  <div class="module-breakdown">
+    <div class="mb-title">Module-wise Performance</div>
+    <div class="mb-row">
+      <div class="mb-name">Module 1 – Financial Statements</div>
+      <div class="mb-bar"><div class="mb-bar-fill" id="mb1" style="width:0%"></div></div>
+      <div class="mb-score" id="ms1">0/30</div>
+    </div>
+    <div class="mb-row">
+      <div class="mb-name">Module 2 – Statement Analysis</div>
+      <div class="mb-bar"><div class="mb-bar-fill" id="mb2" style="width:0%"></div></div>
+      <div class="mb-score" id="ms2">0/25</div>
+    </div>
+    <div class="mb-row">
+      <div class="mb-name">Module 3 – Reporting & Ethics</div>
+      <div class="mb-bar"><div class="mb-bar-fill" id="mb3" style="width:0%"></div></div>
+      <div class="mb-score" id="ms3">0/15</div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="outline-btn" onclick="showScreen('home')">🏠 Home</button>
+    <button class="start-btn" onclick="startQuiz()">🔁 Retry</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  QUESTION BANK — 70 Questions
+// ============================================================
+const ALL_QUESTIONS = [
+// ---------- MODULE 1: Financial Statements (30 Qs) ----------
+{m:1, d:'easy', q:"Financial Statements ka primary objective kya hai?",
+ opts:["Business ki financial position batana","Tax calculate karna","Employees ko salary dena","Inventory manage karna"],
+ ans:0, exp:"Financial statements ka main objective company ki financial position, performance aur cash flows ke baare mein stakeholders ko information dena hai."},
+
+{m:1, d:'easy', q:"Balance Sheet kaunsi information show karti hai?",
+ opts:["Sirf profit/loss","Ek specific date par assets, liabilities aur equity","Poore saal ki sales","Cash flow statement"],
+ ans:1, exp:"Balance Sheet ek specific date (end of period) par company ki financial position dikhati hai — assets, liabilities aur shareholders' equity."},
+
+{m:1, d:'easy', q:"Income Statement mein kya hota hai?",
+ opts:["Assets aur liabilities","Revenues aur expenses ek period ke liye","Shareholders' equity","Cash transactions"],
+ ans:1, exp:"Income Statement ek accounting period ke revenues aur expenses dikhata hai jisse net profit ya loss calculate hota hai."},
+
+{m:1, d:'easy', q:"Companies Act 2013 mein financial statements ka format kaunse Schedule mein hai?",
+ opts:["Schedule I","Schedule II","Schedule III","Schedule IV"],
+ ans:2, exp:"Companies Act 2013 ka Schedule III balance sheet aur profit & loss account ka format specify karta hai."},
+
+{m:1, d:'easy', q:"Depreciation ka kya matlab hai?",
+ opts:["Asset ki value badhna","Fixed asset ki value ka gradual ghata hona","Working capital","Revenue recognition"],
+ ans:1, exp:"Depreciation ek fixed asset ki cost ko uski useful life par allocate karna hai — yani asset ki value ka dheere dheere ghatna."},
+
+{m:1, d:'easy', q:"SLM (Straight Line Method) depreciation mein kya hota hai?",
+ opts:["Depreciation badalti hai","Har saal equal depreciation hoti hai","Profit ke hisaab se badlati hai","Double declining method"],
+ ans:1, exp:"Straight Line Method mein asset ki cost se residual value ghatake useful life se divide karte hain — har saal same amount depreciate hoti hai."},
+
+{m:1, d:'medium', q:"WDV (Written Down Value) method mein depreciation kaise calculate hoti hai?",
+ opts:["Original cost par","Book value (WDV) par fixed % lagake","Sales volume par","Units produced par"],
+ ans:1, exp:"WDV method mein depreciation har saal asset ki book value (WDV) par ek fixed percentage apply karke nikalte hain — amount dheere dheere kam hoti hai."},
+
+{m:1, d:'easy', q:"Periodic Inventory System mein closing stock kab count hoti hai?",
+ opts:["Roz","Har mahine","Sirf period ke end par","Purchase ke time"],
+ ans:2, exp:"Periodic system mein physical stock count sirf accounting period ke end mein hota hai, ongoing records nahi rakhe jaate."},
+
+{m:1, d:'easy', q:"Perpetual Inventory System ki khaasiyat kya hai?",
+ opts:["Saal ke end mein count","Real-time continuous records","Sirf value, quantity nahi","Manual records"],
+ ans:1, exp:"Perpetual system mein har transaction par inventory records automatically update hote hain — real-time tracking hoti hai."},
+
+{m:1, d:'medium', q:"FIFO inventory valuation method mein cost of goods sold kaise calculate hota hai?",
+ opts:["Last purchased items ki cost se","First purchased items ki cost se","Average cost se","Highest cost se"],
+ ans:1, exp:"FIFO (First In First Out) mein pehle purchase kiye hue items pehle sell hue maane jaate hain, isliye COGS pehle kharidi gayi items ki cost se hota hai."},
+
+{m:1, d:'medium', q:"LIFO method mein rising prices mein COGS par kya effect hoga?",
+ opts:["COGS kam hoga","COGS zyada hoga","COGS same rahega","Koi effect nahi"],
+ ans:1, exp:"LIFO mein prices badhne par sabse nayi (mehengi) inventory pehle sell mani jaati hai, isliye COGS zyada aata hai aur profit kam dikhta hai."},
+
+{m:1, d:'medium', q:"Weighted Average Method mein inventory cost kaise nikalte hain?",
+ opts:["Last purchase price","First purchase price","Total cost ÷ Total units","Highest price"],
+ ans:2, exp:"Weighted Average Method mein available goods ki total cost ko total available units se divide karte hain aur yahi rate COGS aur closing stock dono ke liye use hoti hai."},
+
+{m:1, d:'easy', q:"Revenue Recognition principle kya kehta hai?",
+ opts:["Jab cash mile tab revenue record karo","Jab revenue earn ho jaye tab record karo, chahe cash mile ya na mile","Revenue sirf advance mein record hota hai","Revenue saal ke end mein record hota hai"],
+ ans:1, exp:"Revenue Recognition principle kehta hai ki revenue tab record karo jab wo earn ho jaye (performance obligation poori ho), cash receipt se alag."},
+
+{m:1, d:'easy', q:"Cost of Goods Sold (COGS) formula kya hai?",
+ opts:["Opening Stock + Purchases – Closing Stock","Closing Stock – Opening Stock","Sales – Profit","Revenue – Operating Expenses"],
+ ans:0, exp:"COGS = Opening Stock + Net Purchases + Direct Expenses – Closing Stock. Ye formula goods ki actual cost calculate karta hai."},
+
+{m:1, d:'medium', q:"Operating Expenses mein kya shamil nahi hota?",
+ opts:["Salaries","Rent","Interest on loan","Advertising"],
+ ans:2, exp:"Interest on loan ek non-operating (financial) expense hai. Operating expenses business ke main operations se related hote hain jaise salaries, rent, advertising."},
+
+{m:1, d:'medium', q:"Non-operating income ka example kya hai?",
+ opts:["Sales revenue","Dividend received","Wages paid","Rent expense"],
+ ans:1, exp:"Dividend received ek non-operating income hai kyunki ye company ki main business activity se nahi, balki investment se aata hai."},
+
+{m:1, d:'medium', q:"Current Assets mein kya shamil hota hai?",
+ opts:["Land & Building","Machinery","Debtors aur Cash","Long-term investments"],
+ ans:2, exp:"Current assets ek accounting year ke andar cash mein convert ho jaate hain — debtors, cash, bank, inventory, prepaid expenses sab current assets hain."},
+
+{m:1, d:'medium', q:"Fixed Assets ki khaasiyat kya hai?",
+ opts:["Ek saal mein sell ho jaate hain","Long-term use ke liye, business mein use hote hain","Easily cash mein convert hote hain","Inventory ka part hain"],
+ ans:1, exp:"Fixed (Non-current) assets long-term use ke liye hote hain aur directly business operations mein use hote hain — jaise land, building, machinery."},
+
+{m:1, d:'hard', q:"Deferred Tax Liability kab create hoti hai?",
+ opts:["Jab accounting profit > taxable profit","Jab accounting profit < taxable profit","Jab depreciation zyada ho","Jab sales kam ho"],
+ ans:0, exp:"Jab accounting profit, taxable profit se zyada hoti hai (timing differences ki wajah se), to future mein zyada tax dena hoga — isliye Deferred Tax Liability create hoti hai."},
+
+{m:1, d:'easy', q:"Shareholders' Equity mein kya included hota hai?",
+ opts:["Long-term loans","Share capital aur reserves","Short-term borrowings","Trade payables"],
+ ans:1, exp:"Shareholders' Equity = Share Capital + Retained Earnings/Reserves. Yahi company ki net worth hoti hai."},
+
+{m:1, d:'medium', q:"Provisions aur Reserves mein kya fark hai?",
+ opts:["Dono same hain","Provision specific liability ke liye, Reserve profit distribution ke liye","Reserve pehle, Provision baad mein","Provision asset hai"],
+ ans:1, exp:"Provision ek specific future liability (jaise bad debts, taxation) ke liye rakha jaata hai. Reserve profit ke appropriation se future use ke liye rakha jaata hai."},
+
+{m:1, d:'hard', q:"Contingent Liability kab balance sheet mein record hoti hai?",
+ opts:["Hamesha record hoti hai","Jab probable aur measurable ho","Sirf notes mein disclose hoti hai","Record nahi hoti"],
+ ans:1, exp:"Contingent liability tab balance sheet mein record hoti hai jab wo probable ho aur uski amount reasonably estimate ki ja sake. Warna sirf notes mein disclose karte hain."},
+
+{m:1, d:'medium', q:"Prepaid Expenses ko balance sheet mein kahan dikhate hain?",
+ opts:["Liability side","Current Assets mein","Fixed Assets mein","Reserves mein"],
+ ans:1, exp:"Prepaid expenses advance mein pay kiye gaye hote hain lekin service abhi milni hai — isliye ye current asset hain."},
+
+{m:1, d:'easy', q:"Accrued Income kya hoti hai?",
+ opts:["Income jo receive ho gayi","Income jo earn ho gayi par receive nahi hui","Advance income","Deferred income"],
+ ans:1, exp:"Accrued income wo income hai jo earn ho chuki hai (period mein) lekin accounting date tak cash nahi mili — ye current asset hoti hai."},
+
+{m:1, d:'easy', q:"Outstanding Expenses kya hoti hain?",
+ opts:["Advance mein pay ki gayi expenses","Expenses jo due ho gayi hain par pay nahi ki gayi","Future expenses","Capital expenses"],
+ ans:1, exp:"Outstanding expenses wo hain jo period mein occur hui hain aur due hain lekin abhi tak pay nahi ki gayi — ye current liability hoti hain."},
+
+{m:1, d:'medium', q:"Double Entry Bookkeeping ka basic rule kya hai?",
+ opts:["Sirf debit karो","Har transaction mein equal debit aur credit","Credit hamesha zyada","Assets = Liabilities"],
+ ans:1, exp:"Double entry rule: Har transaction ke liye equal amounts mein ek account debit aur doosra credit hota hai — Total Debits = Total Credits hamesha."},
+
+{m:1, d:'hard', q:"Going Concern assumption ka matlab kya hai?",
+ opts:["Company band hone wali hai","Company foreseeable future mein operations continue karegi","Company har saal value karte hain","Assets market value par record hote hain"],
+ ans:1, exp:"Going Concern assumption kehta hai ki company foreseeable future mein apna business continue karegi — isliye assets ko liquidation value par nahi, cost par record karte hain."},
+
+{m:1, d:'medium', q:"Materiality concept kya kehta hai?",
+ opts:["Sab items equally important hain","Sirf significant items ko separately disclose karo","Choti items ignore karo","Amount se matlab nahi"],
+ ans:1, exp:"Materiality principle kehta hai ki financial decisions ko impact karne wali information (material items) ko prominently disclose karo; immaterial items ko combine kar sakte hain."},
+
+{m:1, d:'hard', q:"Conservatism/Prudence concept ke hisaab se losses aur gains kaise record hote hain?",
+ opts:["Dono tab record jab confirm ho","Losses anticipate karo, gains tab record karo jab realize ho","Gains anticipate karo, losses tab","Dono immediately record karo"],
+ ans:1, exp:"Prudence principle: Probable losses ko anticipate karke provision banao, lekin gains sirf tab recognize karo jab wo actually realize ho jaayein."},
+
+{m:1, d:'medium', q:"Schedule III ke hisaab se Balance Sheet ka format kaunsa hota hai?",
+ opts:["T-format (horizontal)","Vertical format","Cash basis format","None of above"],
+ ans:1, exp:"Companies Act 2013 ka Schedule III vertical format mein balance sheet present karne ko kehta hai — pehle equity & liabilities, phir assets."},
+
+// ---------- MODULE 2: Financial Statement Analysis (25 Qs) ----------
+{m:2, d:'easy', q:"Horizontal Analysis mein kya compare karte hain?",
+ opts:["Different companies","Same company ke multiple years ke figures","Ek saal ke different items","Industry average"],
+ ans:1, exp:"Horizontal (Trend) Analysis mein ek company ke multiple accounting periods ke financial data ko compare karte hain — changes aur trends identify karte hain."},
+
+{m:2, d:'easy', q:"Vertical Analysis mein base item kya hota hai?",
+ opts:["Previous year sales","Net sales ya total assets","Net profit","Total expenses"],
+ ans:1, exp:"Income statement mein Net Sales aur Balance Sheet mein Total Assets base (100%) hoti hai — baaki sab items uska % dikhate hain."},
+
+{m:2, d:'easy', q:"Common Size Statement ka kya faida hai?",
+ opts:["Sirf profit nikalte hain","Different size ki companies ko compare kar sakte hain","Cash flow nikalte hain","Tax calculate karte hain"],
+ ans:1, exp:"Common size statements mein sab items percentage mein hote hain isliye alag alag size ki companies ko bhi compare kiya ja sakta hai."},
+
+{m:2, d:'easy', q:"Current Ratio ka formula kya hai?",
+ opts:["Current Assets / Current Liabilities","Net Profit / Sales","Total Assets / Total Liabilities","Quick Assets / Current Liabilities"],
+ ans:0, exp:"Current Ratio = Current Assets ÷ Current Liabilities. 2:1 ko generally ideal maana jaata hai — short-term liquidity measure karta hai."},
+
+{m:2, d:'easy', q:"Quick Ratio (Acid Test Ratio) mein inventory kyun exclude karte hain?",
+ opts:["Inventory important nahi","Inventory quickly cash nahi banti","Inventory ka value nahi","Rules ke hisaab se"],
+ ans:1, exp:"Inventory immediately cash mein convert nahi ho sakti, isliye Quick Ratio = (Current Assets – Inventory – Prepaid) ÷ Current Liabilities — ye stricter liquidity test hai."},
+
+{m:2, d:'medium', q:"Debt-Equity Ratio kya measure karta hai?",
+ opts:["Profitability","Company ki capital structure / solvency","Liquidity","Activity/efficiency"],
+ ans:1, exp:"Debt-Equity Ratio = Long-term Debt ÷ Shareholders' Equity. Ye company ke leverage aur long-term solvency ko measure karta hai."},
+
+{m:2, d:'medium', q:"Gross Profit Ratio ka formula kya hai?",
+ opts:["Net Profit / Sales × 100","Gross Profit / Net Sales × 100","Operating Profit / Sales × 100","EBIT / Sales × 100"],
+ ans:1, exp:"Gross Profit Ratio = (Gross Profit ÷ Net Sales) × 100. Ye production efficiency aur pricing power dikhata hai."},
+
+{m:2, d:'medium', q:"Net Profit Ratio mein kaunsa profit use hota hai?",
+ opts:["Gross Profit","Operating Profit","Net Profit after tax","EBITDA"],
+ ans:2, exp:"Net Profit Ratio = (Net Profit After Tax ÷ Net Sales) × 100. Ye overall profitability aur cost management ka综合 measure hai."},
+
+{m:2, d:'medium', q:"Return on Equity (ROE) kya measure karta hai?",
+ opts:["Total assets par return","Shareholders ke investment par return","Sales par return","Employees par return"],
+ ans:1, exp:"ROE = Net Profit ÷ Shareholders' Equity × 100. Ye dikhata hai ki company shareholders ke investment par kitna return generate kar rahi hai."},
+
+{m:2, d:'medium', q:"Inventory Turnover Ratio ka formula kya hai?",
+ opts:["Sales / Inventory","COGS / Average Inventory","Net Profit / Inventory","Total Assets / Inventory"],
+ ans:1, exp:"Inventory Turnover = COGS ÷ Average Inventory. Ye dikhata hai ki ek period mein inventory kitni baar sell aur replace hui — efficiency measure karta hai."},
+
+{m:2, d:'medium', q:"Debtors Turnover Ratio se kya pata chalta hai?",
+ opts:["Kreditaron se kitna liya","Debtors se credit collections ki efficiency","Inventory turn","Profit"],
+ ans:1, exp:"Debtors Turnover = Net Credit Sales ÷ Average Debtors. Ye dikhata hai ki company apne debtors se credit kitni efficiently collect kar rahi hai."},
+
+{m:2, d:'hard', q:"Du-Pont Analysis ROE ko kitne components mein todta hai?",
+ opts:["2","3","4","5"],
+ ans:1, exp:"Classic Du-Pont: ROE = Net Profit Margin × Asset Turnover × Equity Multiplier (Financial Leverage). Teen components mein ROE ko todta hai."},
+
+{m:2, d:'hard', q:"Du-Pont formula mein Asset Turnover kya dikhata hai?",
+ opts:["Profitability","Assets ki efficiency / utilization","Financial leverage","Liquidity"],
+ ans:1, exp:"Asset Turnover = Sales ÷ Total Assets. Ye dikhata hai ki company apne assets se revenue generate karne mein kitni efficient hai."},
+
+{m:2, d:'medium', q:"Interest Coverage Ratio kya measure karta hai?",
+ opts:["Dividend pay karne ki ability","Interest payments cover karne ki ability","Debt repay karne ki ability","Tax pay karne ki ability"],
+ ans:1, exp:"Interest Coverage Ratio = EBIT ÷ Interest Expense. Ye dikhata hai ki company apni earnings se interest payments kitne baar cover kar sakti hai."},
+
+{m:2, d:'easy', q:"Cash Flow Statement ke kitne sections hote hain?",
+ opts:["2","3","4","5"],
+ ans:1, exp:"Cash Flow Statement teen parts mein hoti hai: (1) Operating Activities, (2) Investing Activities, (3) Financing Activities."},
+
+{m:2, d:'medium', q:"Operating Activities mein cash flows mein kya included hota hai?",
+ opts:["Fixed assets ki purchase","Share issue","Debtors/creditors se routine business transactions","Loans lena"],
+ ans:2, exp:"Operating activities mein main business operations se related cash flows hoti hain — customers se cash receipt, suppliers ko payment, wages, taxes etc."},
+
+{m:2, d:'medium', q:"Investing Activities ke example kya hain?",
+ opts:["Dividend pay karna","Fixed assets kharidna ya bechna","Debtors collection","Salary payment"],
+ ans:1, exp:"Investing activities mein long-term assets (fixed assets, investments) kharidna ya bechna shamil hai — capital nature ke transactions."},
+
+{m:2, d:'medium', q:"Financing Activities mein kya aata hai?",
+ opts:["Sales receipts","Share issue, loans lena/dena, dividend payment","Inventory purchase","Debtor collections"],
+ ans:1, exp:"Financing activities mein capital structure se related transactions hain — shares/debentures issue, loans lena/repay karna, dividends dena."},
+
+{m:2, d:'hard', q:"Direct Method cash flow mein kya dikhate hain?",
+ opts:["Net profit se adjust karte hain","Cash receipts aur payments directly show karte hain","Accrual basis","Non-cash items"},
+ ans:1, exp:"Direct Method mein operating cash flows ke liye actual cash receipts (customers se) aur payments (suppliers, employees ko) directly show karte hain."},
+
+{m:2, d:'hard', q:"Indirect Method mein Net Profit se cash flow kaise nikalte hain?",
+ opts:["Direct calculation","Non-cash items aur working capital changes se adjust karke","Tax deduct karke","Dividend ghatake"],
+ ans:1, exp:"Indirect Method: Net Profit + Non-cash charges (depreciation) ± Working Capital changes = Cash from Operations. Accrual profit ko cash basis par laate hain."},
+
+{m:2, d:'medium', q:"Working Capital kya hota hai?",
+ opts:["Total Assets – Total Liabilities","Current Assets – Current Liabilities","Fixed Assets","Share Capital"],
+ ans:1, exp:"Working Capital = Current Assets – Current Liabilities. Ye short-term operational liquidity dikhata hai — positive working capital healthy hai."},
+
+{m:2, d:'hard', q:"Comparative Statements kab useful hote hain?",
+ opts:["Sirf ek saal ke liye","Do ya zyada periods ka comparison karne ke liye","Industry comparison ke liye","Sirf ratios ke liye"],
+ ans:1, exp:"Comparative statements same company ke 2+ accounting periods ko side by side dikhate hain — changes in absolute amount aur percentage dono show karte hain."},
+
+{m:2, d:'medium', q:"Proprietors' Ratio kya dikhata hai?",
+ opts:["Debt ka proportion","Shareholders' equity ka total assets mein proportion","Return on equity","Profit margin"],
+ ans:1, exp:"Proprietary Ratio = Shareholders' Equity ÷ Total Assets. Ye dikhata hai ki total assets ka kitna hissa equity se finance kiya gaya hai — higher is safer."},
+
+{m:2, d:'hard', q:"Creditors Turnover Ratio se kya pata chalta hai?",
+ opts:["Debtors ko credit period","Company credit kitni baar suppliers ko pay karti hai","Inventory turns","Cash cycle"],
+ ans:1, exp:"Creditors Turnover = Net Credit Purchases ÷ Average Creditors. Ye dikhata hai ki company apne suppliers ko credit kitni baar pay karti hai — lower ratio = zyada credit period."},
+
+{m:2, d:'medium', q:"Financial Statement analysis different parties ke liye kyu important hai?",
+ opts:["Sirf investors ke liye","Investors, creditors, management, government sab ke liye alag-alag purpose hote hain","Sirf government ke liye","Sirf management ke liye"],
+ ans:1, exp:"Different stakeholders alag purposes ke liye analysis karte hain — investors return dekhte hain, creditors solvency, management efficiency, government compliance."},
+
+// ---------- MODULE 3: Financial Reporting & Ethics (15 Qs) ----------
+{m:3, d:'easy', q:"High-Quality Financial Reporting ki kya characteristic hai?",
+ opts:["Profit maximize karna","Faithful representation aur relevance","Window dressing karna","Tax minimize karna"],
+ ans:1, exp:"High quality reporting mein information relevant, reliable, comparable aur understandable hoti hai — stakeholders sahi decisions le sakein."},
+
+{m:3, d:'easy', q:"Annual Report mein kya-kya included hota hai?",
+ opts:["Sirf financial statements","Financial statements, Directors' Report, Auditors' Report, Notes etc.","Sirf Directors' Report","Tax returns"],
+ ans:1, exp:"Annual Report comprehensive document hai — financial statements, Directors' Report, Auditors' Report, corporate governance, Notes to accounts sab included hote hain."},
+
+{m:3, d:'easy', q:"Directors' Report mein kya hota hai?",
+ opts:["Auditor ki opinion","Company ki activities, financial performance, future plans, risk factors","Share price history","Tax details"],
+ ans:1, exp:"Directors' Report mein management company ki operations, financial results, dividends, risks, future outlook aur corporate governance matters discuss karta hai."},
+
+{m:3, d:'easy', q:"Auditors' Report ka purpose kya hai?",
+ opts:["Tax file karna","Financial statements par independent opinion dena","Management ko advice dena","Profit calculate karna"],
+ ans:1, exp:"Statutory Auditors financial statements examine karke independent opinion dete hain ki statements true & fair view deti hain ya nahi — shareholders ki taraf se."},
+
+{m:3, d:'medium', q:"Window Dressing kya hai?",
+ opts:["Financial statements ko genuinely improve karna","Financial position ko actual se better dikhane ke liye manipulation karna","Statements ko simplify karna","Reports ko print karna"],
+ ans:1, exp:"Window Dressing mein financial statements ko actual position se better dikhane ke liye manipulate karte hain — investors aur creditors ko mislead karna."},
+
+{m:3, d:'medium', q:"Window Dressing ka ek common example kya hai?",
+ opts:["Accurate depreciation calculate karna","Year-end se pehle loans repay karna taaki current ratio better dikhe","Proper inventory valuation","Timely revenue recognition"],
+ ans:1, exp:"Saal ke end mein short-term loans repay karke Current Ratio improve karna typical window dressing hai — asal situation misleading dikhti hai."},
+
+{m:3, d:'medium', q:"Window Dressing detect karne ka ek tarika kya hai?",
+ opts:["Sirf current year dekhna","Trend analysis aur ratios ka comparison multiple years mein karna","Audit report padhna","Management se poochna"],
+ ans:1, exp:"Multiple periods ka trend analysis karne se unusual jumps ya patterns pakad mein aate hain — window dressing detect karne ka effective method hai."},
+
+{m:3, d:'hard', q:"Creative Accounting aur Fraud mein kya fark hai?",
+ opts:["Dono same hain","Creative accounting accounting standards ke loopholes use karta hai, fraud mein deliberate misrepresentation hoti hai","Fraud legal hai","Creative accounting illegal hai"],
+ ans:1, exp:"Creative accounting technically legal methods se misleading picture banata hai. Fraud mein deliberate aur illegal misstatements hote hain — intentional deceit."},
+
+{m:3, d:'medium', q:"Code of Ethics in Financial Reporting mein kya shamil hai?",
+ opts:["Sirf profit maximization","Integrity, objectivity, professional competence, confidentiality, professional behavior","Sirf tax compliance","Sirf accuracy"],
+ ans:1, exp:"ICAI aur IFAC ke ethics code mein integrity, objectivity, professional competence & due care, confidentiality aur professional behavior — ye 5 fundamental principles hain."},
+
+{m:3, d:'medium', q:"Earnings Management aur Earnings Manipulation mein kya fark hai?",
+ opts:["Dono same hain","Earnings management GAAP ke andar hota hai, manipulation GAAP violate karta hai","Management always illegal hai","Manipulation always legal hai"],
+ ans:1, exp:"Earnings management accounting standards ke within reh ke choices karta hai (timing of expenses). Earnings manipulation standards violate karke fraudulent entries karta hai."},
+
+{m:3, d:'hard', q:"Enron scandal (2001) mein kaunsa accounting fraud hua tha?",
+ opts:["Inventory manipulation","Special Purpose Entities se off-balance sheet debt hide karna","Revenue underreporting","Depreciation fraud"],
+ ans:1, exp:"Enron ne Special Purpose Entities (SPEs) create karke billions ka debt off-balance sheet hide kiya aur revenues inflate kiye — ek bade accounting frauds mein se ek."},
+
+{m:3, d:'hard', q:"Satyam scandal (2009) mein kya fraud hua?",
+ opts:["Tax evasion","Cash balances aur revenues fraudulently inflate kiye gaye","Inventory manipulation","Depreciation fraud"],
+ ans:1, exp:"Satyam Computer ke Ramalinga Raju ne ₹7,000+ crore fake cash balances aur inflated revenues dikhaye — India ka sabse bada corporate accounting fraud."},
+
+{m:3, d:'medium', q:"Independent audit financial reporting quality mein kaise help karta hai?",
+ opts:["Profit badhata hai","Financial statements ka objective verification karta hai jisse reliability badhti hai","Tax save karta hai","Window dressing karta hai"],
+ ans:1, exp:"Independent audit ek objective third-party verification hai — auditor ki opinion se statements ki credibility aur reliability badhti hai, misrepresentation ka risk kam hota hai."},
+
+{m:3, d:'hard', q:"IFRS (International Financial Reporting Standards) ka main objective kya hai?",
+ opts:["Indian companies ke liye only","Global accounting standards provide karna taaki international comparability ho","Tax har country mein same ho","Audit mandatory banana"],
+ ans:1, exp:"IFRS globally uniform accounting standards provide karta hai jisse different countries ki companies ke financial statements comparable ho sakein — investors ko benefit."},
+
+{m:3, d:'hard', q:"Financial reporting mein ethical issue kab aata hai jab?",
+ opts:["Companies accurate information deti hain","Managers personal interest ke liye material information hide ya manipulate karte hain","Audit hota hai","Ratios calculate hote hain"],
+ ans:1, exp:"Ethical issues tab aate hain jab preparers personal/corporate gain ke liye information manipulate karte hain, misleading disclosures karte hain ya material facts hide karte hain."}
+];
+
+// ============================================================
+//  APP STATE
+// ============================================================
+let questions = [];
+let current = 0;
+let correct = 0;
+let wrong = 0;
+let skipped = 0;
+let moduleScore = {1:0, 2:0, 3:0};
+let answered = false;
+let timerInterval = null;
+let timeLeft = 30;
+let difficulty = 'all';
+
+// ============================================================
+//  HELPERS
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function setDiff(btn, val) {
+  document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  difficulty = val;
+}
+
+function shuffle(arr) {
+  let a = [...arr];
+  for(let i = a.length-1; i>0; i--) {
+    let j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+// ============================================================
+//  QUIZ LOGIC
+// ============================================================
+function startQuiz() {
+  // Filter by difficulty
+  let pool = difficulty === 'all' ? ALL_QUESTIONS :
+             ALL_QUESTIONS.filter(q => q.d === difficulty);
+  // If filtered < 70, use all
+  if(pool.length < 10) pool = ALL_QUESTIONS;
+  questions = shuffle(pool).slice(0, Math.min(70, pool.length));
+  current = 0; correct = 0; wrong = 0; skipped = 0;
+  moduleScore = {1:0,2:0,3:0};
+  document.getElementById('qTotal').textContent = questions.length;
+  showScreen('quiz');
+  loadQuestion();
+}
+
+function loadQuestion() {
+  if(current >= questions.length) { showResult(); return; }
+  answered = false;
+  clearInterval(timerInterval);
+  timeLeft = 30;
+
+  const q = questions[current];
+  document.getElementById('qCurrent').textContent = current+1;
+  document.getElementById('moduleTag').textContent = `Module ${q.m}`;
+  document.getElementById('qNum').textContent = `Question ${current+1}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('explanationBox').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  const pct = ((current)/questions.length)*100;
+  document.getElementById('progressFill').style.width = pct+'%';
+
+  updateTimer();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimer();
+    if(timeLeft <= 0) { clearInterval(timerInterval); autoSkip(); }
+  }, 1000);
+
+  // Build options (shuffle order)
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  const order = shuffle([0,1,2,3].slice(0, q.opts.length));
+  order.forEach((origIdx, displayPos) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<div class="option-letter">${letters[displayPos]}</div><span>${q.opts[origIdx]}</span>`;
+    btn.onclick = () => selectAnswer(origIdx, btn);
+    grid.appendChild(btn);
+  });
+}
+
+function updateTimer() {
+  const badge = document.getElementById('timerBadge');
+  badge.textContent = '0:' + String(timeLeft).padStart(2,'0');
+  if(timeLeft <= 10) badge.classList.add('warn');
+  else badge.classList.remove('warn');
+}
+
+function autoSkip() {
+  if(answered) return;
+  answered = true;
+  skipped++;
+  const q = questions[current];
+  // Mark correct answer
+  const btns = document.querySelectorAll('.option-btn');
+  // We need to find which button maps to correct answer
+  // Since we shuffled, re-check
+  btns.forEach(btn => {
+    btn.disabled = true;
+    // The span text matches q.opts[q.ans]
+    if(btn.querySelector('span').textContent === q.opts[q.ans]) {
+      btn.classList.add('correct');
+    }
+  });
+  showExplanation(q);
+  document.getElementById('nextBtn').style.display = 'block';
+  document.getElementById('nextBtn').textContent = current+1 < questions.length ? 'Next Question →' : 'See Results →';
+}
+
+function selectAnswer(selectedIdx, clickedBtn) {
+  if(answered) return;
+  answered = true;
+  clearInterval(timerInterval);
+
+  const q = questions[current];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(btn => btn.disabled = true);
+
+  if(selectedIdx === q.ans) {
+    clickedBtn.classList.add('correct');
+    correct++;
+    moduleScore[q.m]++;
+  } else {
+    clickedBtn.classList.add('wrong');
+    wrong++;
+    // Highlight correct
+    btns.forEach(btn => {
+      if(btn.querySelector('span').textContent === q.opts[q.ans]) {
+        btn.classList.add('correct');
+      }
+    });
+  }
+  showExplanation(q);
+  document.getElementById('nextBtn').style.display = 'block';
+  document.getElementById('nextBtn').textContent = current+1 < questions.length ? 'Next Question →' : 'See Results →';
+}
+
+function showExplanation(q) {
+  const box = document.getElementById('explanationBox');
+  box.innerHTML = `<strong>💡 Explanation:</strong> ${q.exp}`;
+  box.style.display = 'block';
+}
+
+function nextQuestion() {
+  current++;
+  loadQuestion();
+}
+
+// ============================================================
+//  RESULTS
+// ============================================================
+function showResult() {
+  clearInterval(timerInterval);
+  showScreen('result');
+
+  const total = questions.length;
+  const pct = Math.round((correct/total)*100);
+
+  document.getElementById('rCorrect').textContent = correct;
+  document.getElementById('rWrong').textContent = wrong;
+  document.getElementById('rSkipped').textContent = skipped;
+  document.getElementById('scorePct').textContent = pct+'%';
+
+  // Grade
+  let grade = '', color = '';
+  if(pct>=90){grade='Outstanding! 🏆'; color='var(--gold)';}
+  else if(pct>=75){grade='Excellent! ⭐'; color='var(--green)';}
+  else if(pct>=60){grade='Good Work 👍'; color='var(--blue)';}
+  else if(pct>=40){grade='Needs Practice 📚'; color='var(--gold)';}
+  else{grade='Keep Studying! 💪'; color='var(--red)';}
+
+  const gt = document.getElementById('gradeText');
+  gt.textContent = grade; gt.style.color = color;
+
+  // Ring
+  setTimeout(() => {
+    const circumference = 2*Math.PI*78;
+    const offset = circumference - (pct/100)*circumference;
+    const ring = document.getElementById('ringFill');
+    ring.style.strokeDasharray = circumference;
+    ring.style.strokeDashoffset = offset;
+    ring.style.stroke = pct>=75?'var(--green)':pct>=50?'var(--gold)':'var(--red)';
+  }, 200);
+
+  // Module breakdown
+  const m1q = questions.filter(q=>q.m===1).length;
+  const m2q = questions.filter(q=>q.m===2).length;
+  const m3q = questions.filter(q=>q.m===3).length;
+
+  if(m1q>0){
+    const p1 = Math.round(moduleScore[1]/m1q*100);
+    document.getElementById('mb1').style.width=p1+'%';
+    document.getElementById('ms1').textContent=moduleScore[1]+'/'+m1q;
+  }
+  if(m2q>0){
+    const p2 = Math.round(moduleScore[2]/m2q*100);
+    document.getElementById('mb2').style.width=p2+'%';
+    document.getElementById('ms2').textContent=moduleScore[2]+'/'+m2q;
+  }
+  if(m3q>0){
+    const p3 = Math.round(moduleScore[3]/m3q*100);
+    document.getElementById('mb3').style.width=p3+'%';
+    document.getElementById('ms3').textContent=moduleScore[3]+'/'+m3q;
+  }
+}
+</script>
+</body>
+</html>
